@@ -4,6 +4,7 @@
 
 ///|
 /// Operator types for version constraints
+#derive(Eq)
 pub enum Operator {
   Equal
   NotEqual
@@ -12,7 +13,7 @@ pub enum Operator {
   GreaterThanEqual
   LessThanEqual
   Pessimistic
-} derive(Eq)
+}
 
 ///|
 pub impl Show for Operator with fn output(self, logger) {
@@ -31,11 +32,12 @@ pub impl Show for Operator with fn output(self, logger) {
 
 ///|
 /// Constraint represents a single constraint for a version, such as ">= 1.0"
+#derive(Eq)
 pub struct Constraint {
   op : Operator
   version : Version
   original : String
-} derive(Eq)
+}
 
 ///|
 pub impl Show for Constraint with fn output(self, logger) {
