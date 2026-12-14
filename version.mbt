@@ -18,13 +18,14 @@ impl Show for VersionError with fn output(self, logger) {
 
 ///|
 /// Version represents a single version.
+#derive(Eq)
 pub struct Version {
   metadata : String
   pre : String
   segments : Array[Int64]
   si : Int32
   original : String
-} derive(Eq)
+}
 
 ///|
 pub impl Show for Version with fn output(self, logger) {
