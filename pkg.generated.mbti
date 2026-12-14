@@ -44,11 +44,12 @@ pub suberror VersionError {
 }
 
 // Types and methods
+#derive(Eq)
 pub struct Constraint {
   op : Operator
   version : Version
   original : String
-} derive(Eq)
+}
 pub fn Constraint::check(Self, Version) -> Bool
 pub fn Constraint::equal(Self, Self) -> Bool
 pub fn Constraint::equals(Self, Self) -> Bool
@@ -59,6 +60,7 @@ pub fn Constraint::output(Self, &Logger) -> Unit
 pub fn Constraint::to_string(Self) -> String
 pub impl Show for Constraint
 
+#derive(Eq)
 pub enum Operator {
   Equal
   NotEqual
@@ -67,20 +69,21 @@ pub enum Operator {
   GreaterThanEqual
   LessThanEqual
   Pessimistic
-} derive(Eq)
+}
 pub fn Operator::equal(Self, Self) -> Bool
 pub fn Operator::not_equal(Self, Self) -> Bool
 pub fn Operator::output(Self, &Logger) -> Unit
 pub fn Operator::to_string(Self) -> String
 pub impl Show for Operator
 
+#derive(Eq)
 pub struct Version {
   metadata : String
   pre : String
   segments : Array[Int64]
   si : Int32
   original : String
-} derive(Eq)
+}
 pub fn Version::compare(Self, Self) -> Int32
 pub fn Version::core(Self) -> Self raise VersionError
 pub fn Version::equal(Self, Self) -> Bool
